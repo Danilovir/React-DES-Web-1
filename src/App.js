@@ -7,7 +7,16 @@ import Homem from './assets/h-aranha.png';
 import ManageData from './components/ManageData';
 import ListRender from './components/ListRender';
 import ConditionRender from './components/ConditionRender';
+import ShowUserName from './components/ShowUserName';
+import { useState } from 'react';
+import CarDetails from './components/CarDetails';
 function App() {
+
+  // dado dinamico
+  const name = "Joaquim";
+
+  // variação com use State
+  const [userName] = useState("Danilo");
   return (
     <div className="App">
       <h1>Teste Primeiro</h1>
@@ -18,6 +27,22 @@ function App() {
       <ManageData/>
       <ListRender/>
       <ConditionRender/>
+      {/*Exemplo com valores diretos 
+      <ShowUserName name="Maria"/>
+      */}
+
+      {/*Exemplo com valores variados 
+        <ShowUserName  name={name}/> 
+        */}
+
+        {/*Valores com state*}
+        <ShowUserName name={userName}/>
+      */}
+
+      {/*Destructuring */}
+        <CarDetails  />
+      
+    
 
       {/*Imagem em public*/}
       <div>
