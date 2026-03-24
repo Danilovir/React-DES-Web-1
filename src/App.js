@@ -17,9 +17,19 @@ function App() {
 
   // variação com use State
   const [userName] = useState("Danilo");
+
+  const cars = [
+    { id: 1, brand:"Ferrari", color:"Amarela", km: 0},
+    { id: 2, brand:"KIA",  color:"Branco", km: 34568},
+    { id: 3, brand:"Renault",color:"Vermelha", km: 234},
+   
+  ];
+
   return (
     <div className="App">
       <h1>Teste Primeiro</h1>
+    
+    
       <FirstComponent />
       <TemplateExpression />
       <MyComponent />
@@ -38,10 +48,23 @@ function App() {
         {/*Valores com state*}
         <ShowUserName name={userName}/>
       */}
+      <ShowUserName />
 
       {/*Destructuring */}
-        <CarDetails  />
+        <CarDetails brand="BMW" km={25000} color="Azul"/>
+        <CarDetails brand="Chevrolet" km={55000} color="Branco"/>
       
+      {/*Loop de Array de objetos */}
+      {cars.map((car) =>(
+        <CarDetails 
+          key={car.id}
+          brand={car.brand}                
+          color={car.color}
+          km={car.km}
+         
+          
+        />
+      ))}
     
 
       {/*Imagem em public*/}

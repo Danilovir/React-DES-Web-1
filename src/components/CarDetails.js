@@ -1,11 +1,11 @@
-const CarDetails = (props) => {
+const CarDetails = ({brand,color, km}) => {
   return (
     <div>
         <h2>Detalhes do Carro</h2>
         <ul>
-            <li>Marca: </li>
-            <li>KM: </li>
-            <li>Cor: </li>
+            <li>Marca: {brand} </li>
+            <li>KM: {km}</li>
+            <li>Cor: {color}</li>
         </ul>
     </div>
   )
